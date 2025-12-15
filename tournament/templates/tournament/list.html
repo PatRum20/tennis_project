@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Turnieje tenisowe</title>
+</head>
+<body>
+<h1>Lista turniejów</h1>
+
+<ul>
+{% for t in tournaments %}
+    <li>
+        <a href="{% url 'tournament_detail' t.id %}">
+            {{ t.name }}
+        </a>
+    </li>
+{% empty %}
+    <li>Brak turniejów</li>
+{% endfor %}
+</ul>
+
+</body>
+</html>

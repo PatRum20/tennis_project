@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ tournament.name }}</title>
+</head>
+<body>
+
+<h1>{{ tournament.name }}</h1>
+
+<h2>Mecze</h2>
+
+<ul>
+{% for m in matches %}
+    <li>
+        {{ m.player1 }} vs {{ m.player2 }} |
+        Wynik: {{ m.result }} |
+        Zwycięzca: {{ m.winner }}
+    </li>
+{% empty %}
+    <li>Brak meczów</li>
+{% endfor %}
+</ul>
+
+<a href="/">Powrót</a>
+
+</body>
+</html>
